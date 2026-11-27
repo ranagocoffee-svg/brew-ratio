@@ -3,6 +3,29 @@
   "title": "Project YI data model (MVP, 1597)",
   "description": "원본 달력 표기를 보존하고, 변환값·확실도·출처를 항상 함께 저장한다. 해석은 데이터가 아니라 note/claim으로 분리한다.",
   "$defs": {
+    "Site": {
+      "type": "object",
+      "required": ["id", "name_ko", "type", "eras", "region_ko", "address", "lat", "lon", "summary_ko", "relates_to", "source_ids", "certainty", "checked"],
+      "description": "이순신 관련 유적지. 좌표는 출처의 대표 지점이며, 역사 서술의 확실도는 certainty 로 따로 표시한다.",
+      "properties": {
+        "id": {"type": "string", "pattern": "^site-"},
+        "name_ko": {"type": "string"},
+        "type": {"enum": ["life", "battle", "base", "shrine", "grave", "monument"]},
+        "eras": {"type": "array", "items": {"enum": ["life", "war", "after"]}},
+        "region_ko": {"type": "string"},
+        "address": {"type": "string"},
+        "lat": {"type": ["number", "null"]},
+        "lon": {"type": ["number", "null"]},
+        "heritage": {"type": ["object", "null"]},
+        "summary_ko": {"type": "string"},
+        "relates_to": {"type": "array", "items": {"type": "string"}},
+        "source_ids": {"type": "array", "items": {"type": "string"}},
+        "url": {"type": ["string", "null"]},
+        "certainty": {"enum": ["verified", "unverified", "disputed"]},
+        "note": {"type": ["string", "null"]},
+        "checked": {"type": "string"}
+      }
+    },
     "DateRecord": {
       "type": "object",
       "required": ["original", "precision", "certainty"],

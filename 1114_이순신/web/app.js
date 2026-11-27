@@ -1,6 +1,6 @@
 // Project YI MVP viewer — 정적 JSON(data/sample/nanjung)을 읽어 그린다. 빌드 단계 없음.
 const BASE = "/data/sample/nanjung/";
-const FILES = ["sources", "editions", "readings", "events", "claims", "diary_entries", "coverage", "reading_issues", "records"];
+const FILES = ["sources", "editions", "readings", "events", "claims", "diary_entries", "coverage", "reading_issues", "records", "sites"];
 const LAYER = { contemporary: "당대 기록", compiled_later: "후대 편찬", modern_reception: "근대 수용", contemporary_scholarship: "현대 연구", popular: "대중 서사", reference_secondary: "2차 참고", unclassified: "층위 미분류" };
 const ORIGIN = { kr: "조선", jp: "일본", cn: "명", west: "서구", intl: "기타" };
 const CERT = { verified: "확인됨", unverified: "미검증", disputed: "이의 있음" };
@@ -16,7 +16,7 @@ const D = {};
 const YEARS = [1592, 1593, 1594, 1595, 1596, 1597, 1598];
 const DEFAULT_EVENT = { 1592: "ev-1592-hansando", 1593: null, 1594: null, 1595: null, 1596: null, 1597: "ev-1597-myeongnyang", 1598: "ev-1598-joint-assault" };
 const DEFAULT_MONTH = { 1592: 5, 1593: 5, 1594: 5, 1595: 1, 1596: 9, 1597: 9, 1598: 9 }; // 일기가 있는 달로 시작
-const state = { tab: "timeline", year: 1597, eventId: DEFAULT_EVENT[1597], month: 9, region: "all" };
+const state = { tab: "timeline", year: 1597, eventId: DEFAULT_EVENT[1597], month: 9, region: "all", siteType: "all", siteRegion: "all", siteEra: "all", siteId: null };
 const REGION = { war: "임진왜란 전반", east_asia: "동아시아", europe: "유럽", global: "세계 교역·달력" };
 const regionChip = (r) => (r ? `<span class="chip r-${r}">${REGION[r]}</span>` : "");
 const calLabel = (c) => ({ lunisolar: "음력", julian: "율리우스력", gregorian: "서력(그레고리력)" }[c] ?? c);
@@ -40,6 +40,8 @@ function relatedHtml(e) {
 async function load() {
   await Promise.all(FILES.map(async (f) => { D[f] = await (await fetch(`${BASE}${f}.json`, { cache: "no-store" })).json(); }));
   D.byId = Object.fromEntries(Object.values(D).flat().filter((x) => x && x.id).map((x) => [x.id, x]));
+  // 해안선은 지도 배경일 뿐이라 없어도 나머지 화면은 동작한다.
+  D.coast = await fetch("/data/geo/korea-coastline.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
 }
 
 const lunarText = (o) => (o.month == null ? `${o.year}년` : `${o.year}년 ${o.leap_month ? "윤" : ""}${o.month}월${o.day != null ? ` ${o.day}일` : ""}`);
@@ -223,6 +225,111 @@ function afterlife() {
     <section class="card" id="detail">${outsideYears(D.byId[state.eventId] ?? {}) ? detail() : '<p class="empty">위 목록에서 사건을 선택하세요.</p>'}</section>`;
 }
 
+/* ---------- 유적지 지도 ---------- */
+// 외부 지도 타일 없이 좌표를 직접 그린다. 외부 지도는 사용자가 링크를 누를 때만 열린다.
+const SITE_TYPE = { life: "생애", battle: "해전·전적", base: "수군 기지·관아", shrine: "사당", grave: "묘", monument: "비·기념" };
+const SITE_ERA = { life: "임진왜란 전", war: "전쟁기 (1592~1598)", after: "사후" };
+const siteMatches = (s) => (state.siteType === "all" || s.type === state.siteType) && (state.siteRegion === "all" || s.region_ko === state.siteRegion) && (state.siteEra === "all" || s.eras.includes(state.siteEra));
+const filterRow = (label, attr, current, entries) => `<div class="years" role="group" aria-label="${label} 필터" style="flex-wrap:wrap"><span class="sub" style="align-self:center;min-width:34px">${label}</span>${[["all", "전체"], ...entries].map(([k, v]) => `<button data-${attr}="${esc(k)}" aria-pressed="${current === k}">${esc(v)}</button>`).join("")}</div>`;
+
+let MAP_W = 600, MAP_H = 520; // 좁은 화면에서는 줄여 표지와 글자가 작아지지 않게 한다
+const PAD = 36;
+/** 보이는 유적에 맞춰 확대하는 등장방형 투영(경도는 중위도 cos 로 보정). */
+function projector(points) {
+  const lats = points.map((s) => s.lat), lons = points.map((s) => s.lon);
+  const midLat = (Math.min(...lats) + Math.max(...lats)) / 2, midLon = (Math.min(...lons) + Math.max(...lons)) / 2;
+  const k = Math.cos((midLat * Math.PI) / 180);
+  const spanY = Math.max(Math.max(...lats) - Math.min(...lats), 0.06), spanX = Math.max((Math.max(...lons) - Math.min(...lons)) * k, 0.07);
+  const scale = Math.min((MAP_W - 2 * PAD) / spanX, (MAP_H - 2 * PAD) / spanY);
+  return {
+    x: (lon) => MAP_W / 2 + (lon - midLon) * k * scale,
+    y: (lat) => MAP_H / 2 - (lat - midLat) * scale,
+    lonAt: (x) => midLon + (x - MAP_W / 2) / (k * scale),
+    latAt: (y) => midLat - (y - MAP_H / 2) / scale,
+    kmPx: scale / 111.2,
+  };
+}
+
+/** 보이는 범위에 걸치는 해안선만 SVG 경로로 만든다. */
+function coastPath(p) {
+  if (!D.coast) return "";
+  const w = p.lonAt(0), e = p.lonAt(MAP_W), s = p.latAt(MAP_H), n = p.latAt(0);
+  const visible = D.coast.lines.filter((l) => {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const [x, y] of l) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    return x1 >= w && x0 <= e && y1 >= s && y0 <= n;
+  });
+  return visible.map((l) => `M${l.map(([x, y]) => `${p.x(x).toFixed(1)},${p.y(y).toFixed(1)}`).join("L")}`).join("");
+}
+
+function siteMap(list) {
+  const pts = list.filter((s) => s.lat !== null);
+  if (!pts.length) return '<p class="empty">지도에 표시할 좌표가 없습니다.</p>';
+  MAP_W = Math.max(300, Math.min(600, window.innerWidth - 66));
+  MAP_H = Math.round(MAP_W * (MAP_W < 500 ? 1.15 : 0.87));
+  const p = projector(pts);
+  const step = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2].find((s) => (p.latAt(0) - p.latAt(MAP_H)) / s <= 6) ?? 2;
+  const lines = (a, b) => { const out = []; for (let v = Math.ceil(a / step) * step; v <= b; v += step) out.push(Number(v.toFixed(2))); return out; };
+  const grid = lines(p.lonAt(0), p.lonAt(MAP_W)).map((v) => `<line x1="${p.x(v)}" x2="${p.x(v)}" y1="0" y2="${MAP_H}"/><text x="${p.x(v) + 3}" y="${MAP_H - 5}">${v}°E</text>`).join("")
+    + lines(p.latAt(MAP_H), p.latAt(0)).map((v) => `<line y1="${p.y(v)}" y2="${p.y(v)}" x1="0" x2="${MAP_W}"/><text x="4" y="${p.y(v) - 3}">${v}°N</text>`).join("");
+  // 겹치는 표지는 묶는다(번호는 목록과 같다).
+  const groups = [];
+  for (const s of pts) {
+    const x = p.x(s.lon), y = p.y(s.lat);
+    const g = groups.find((g) => Math.hypot(g.x - x, g.y - y) < 24);
+    if (g) g.items.push(s); else groups.push({ x, y, items: [s] });
+  }
+  const marks = groups.map((g) => {
+    const sel = g.items.find((s) => s.id === state.siteId);
+    const i = sel ? g.items.indexOf(sel) : -1;
+    const next = g.items[(i + 1) % g.items.length]; // 묶음은 누를 때마다 다음 유적
+    const label = g.items.length > 1 ? `${list.indexOf(sel ?? g.items[0]) + 1}+` : String(list.indexOf(g.items[0]) + 1);
+    const title = g.items.map((s) => `${list.indexOf(s) + 1}. ${s.name_ko}`).join("\n");
+    return `<g class="pin t-${(sel ?? g.items[0]).type}${sel ? " sel" : ""}" data-site="${next.id}" tabindex="0" role="button" aria-label="${esc(title)}" transform="translate(${g.x},${g.y})"><title>${esc(title)}</title><circle r="${sel ? 15 : 12}"/><text dy="4">${label}</text></g>`;
+  }).join("");
+  const km = [0.5, 1, 2, 5, 10, 20, 50, 100].filter((d) => d * p.kmPx <= 140).pop() ?? 0.5;
+  const bar = `<g class="scalebar" transform="translate(${MAP_W - 20 - km * p.kmPx},20)"><line x1="0" x2="${km * p.kmPx}" y1="0" y2="0"/><text x="0" y="14">${km} km</text></g>`;
+  return `<svg class="sitemap" viewBox="0 0 ${MAP_W} ${MAP_H}" aria-label="유적지 위치 지도"><clipPath id="mapclip"><rect width="${MAP_W}" height="${MAP_H}"/></clipPath><g class="graticule">${grid}</g><path class="coast" clip-path="url(#mapclip)" d="${coastPath(p)}"/>${bar}<text class="north" x="${MAP_W - 34}" y="56">▲N</text>${marks}</svg>`;
+}
+
+function mapLinks(s) {
+  const q = encodeURIComponent(s.name_ko), ext = (href, text) => `<a class="chip" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
+  const kakao = s.lat !== null
+    ? [ext(`https://map.kakao.com/link/map/${q},${s.lat},${s.lon}`, "카카오맵에서 보기"), ext(`https://map.kakao.com/link/to/${q},${s.lat},${s.lon}`, "카카오맵 길찾기")]
+    : [ext(`https://map.kakao.com/link/search/${encodeURIComponent(s.address)}`, "카카오맵 주소 검색")];
+  return [...kakao, ext(`https://map.naver.com/p/search/${encodeURIComponent(s.address)}`, "네이버지도 주소 검색")].join(" ");
+}
+
+function siteDetail(s) {
+  if (!s) return '<p class="empty">지도의 번호나 목록의 이름을 누르면 상세가 열립니다.</p>';
+  return `<h2>${esc(s.name_ko)} ${chip("", SITE_TYPE[s.type])} ${certChip(s.certainty)}</h2>
+    <p>${esc(s.summary_ko)}</p>
+    <dl><dt>주소</dt><dd>${esc(s.address)}</dd>
+      <dt>좌표</dt><dd>${s.lat !== null ? `${s.lat.toFixed(5)}, ${s.lon.toFixed(5)} <span class="sub">(지정 항목의 대표 지점)</span>` : '<span class="empty">출처에 좌표 없음</span>'}</dd>
+      <dt>지정</dt><dd>${esc(s.heritage?.category ?? "—")}</dd>
+      <dt>시기</dt><dd>${s.eras.map((e) => esc(SITE_ERA[e])).join(", ")}</dd>
+      ${s.note ? `<dt>주의</dt><dd class="note">${esc(s.note)}</dd>` : ""}
+      ${relatedHtml(s)}
+      <dt>지도</dt><dd>${mapLinks(s)}<div class="note">누를 때만 외부 지도 서비스가 새 창에서 열립니다.</div></dd>
+      <dt>출처</dt><dd class="note">${srcLinks(s.source_ids)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">이 유적의 원자료(XML) ↗</a> · 확인 ${esc(s.checked)}</dd></dl>`;
+}
+
+function sitesTab() {
+  const list = D.sites.filter(siteMatches).sort((a, b) => (b.lat ?? 0) - (a.lat ?? 0)); // 북쪽부터
+  const sel = list.find((s) => s.id === state.siteId);
+  const regions = [...new Set(D.sites.map((s) => s.region_ko))].map((r) => [r, r]);
+  const rows = list.map((s, i) => `<tr class="${s.id === state.siteId ? "sel" : ""}"><td style="width:34px">${i + 1}</td><td><a href="#" data-site="${s.id}"><b>${esc(s.name_ko)}</b></a><div class="note">${esc(s.address)}</div></td><td style="width:110px">${chip("", SITE_TYPE[s.type])}${s.lat === null ? ` ${chip("unverified", "좌표 없음")}` : ""}</td></tr>`).join("");
+  return `<section class="card"><h2>유적지 지도 · ${list.length} / ${D.sites.length}곳</h2>
+    <p class="note">국가유산청 지정 항목 중 이순신과 연결되는 곳입니다. <b>전부 미검증</b>(설명문의 역사 서술을 사료와 대조하지 않음)이며, 지정되지 않은 장소는 빠져 있습니다. 지도는 약도입니다. 해안선은 ${D.coast ? "Natural Earth 1:10m(퍼블릭 도메인)의 <b>현대</b> 해안선이라 작은 섬과 좁은 수로는 빠지거나 거칠고, 도로는 없습니다" : "불러오지 못해 좌표만 표시합니다"}.</p>
+    ${filterRow("유형", "stype", state.siteType, Object.entries(SITE_TYPE))}
+    ${filterRow("지역", "sregion", state.siteRegion, regions)}
+    ${filterRow("시기", "sera", state.siteEra, Object.entries(SITE_ERA))}
+    ${siteMap(list)}
+    <p class="note">번호 뒤의 +는 가까운 곳을 묶은 표지로, 누를 때마다 다음 유적이 선택됩니다. 지역을 고르면 그 범위로 확대됩니다.</p></section>
+    <section class="card" id="detail">${siteDetail(sel)}</section>
+    <section class="card"><h2>목록 (북쪽부터)</h2>${rows ? `<table>${rows}</table>` : '<p class="empty">조건에 맞는 유적지가 없습니다.</p>'}</section>`;
+}
+
 /* ---------- 세계 연표 ---------- */
 function worldTab() {
   const all = D.events.filter((e) => e.track === "world").sort((a, b) => (sortKey(a) > sortKey(b) ? 1 : sortKey(a) < sortKey(b) ? -1 : 0));
@@ -343,16 +450,20 @@ function issues() {
 
 function render() {
   document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
-  document.getElementById("app").innerHTML = { timeline, afterlife, world: worldTab, sources, editions, issues }[state.tab]();
+  document.getElementById("app").innerHTML = { timeline, afterlife, sites: sitesTab, world: worldTab, sources, editions, issues }[state.tab]();
 }
 
 document.addEventListener("click", (ev) => {
-  const t = ev.target.closest("[data-tab],[data-ev],[data-year],[data-region]");
+  const t = ev.target.closest("[data-tab],[data-ev],[data-year],[data-region],[data-site],[data-stype],[data-sregion],[data-sera]");
   if (!t) return;
   ev.preventDefault();
   if (t.dataset.year) { state.year = Number(t.dataset.year); state.eventId = DEFAULT_EVENT[state.year]; state.month = DEFAULT_MONTH[state.year] ?? 9; state.tab = "timeline"; }
   if (t.dataset.tab) state.tab = t.dataset.tab;
   if (t.dataset.region) state.region = t.dataset.region;
+  if (t.dataset.site) state.siteId = t.dataset.site;
+  if (t.dataset.stype) state.siteType = t.dataset.stype;
+  if (t.dataset.sregion) state.siteRegion = t.dataset.sregion;
+  if (t.dataset.sera) state.siteEra = t.dataset.sera;
   if (t.dataset.ev) {
     state.eventId = t.dataset.ev; state.tab = "timeline";
     const target = D.byId[t.dataset.ev];
@@ -360,7 +471,16 @@ document.addEventListener("click", (ev) => {
     else if (target && outsideYears(target)) state.tab = "afterlife"; // 연도 탭 밖의 이순신 트랙 사건은 사후 기록 탭에서 연다
   }
   render();
-  if (t.dataset.ev) document.getElementById("detail")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (t.dataset.ev || t.dataset.site) document.getElementById("detail")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+// 지도 표지는 키보드(Enter/Space)로도 선택한다.
+document.addEventListener("keydown", (ev) => {
+  const pin = ev.target.closest?.("g.pin");
+  if (!pin || (ev.key !== "Enter" && ev.key !== " ")) return;
+  ev.preventDefault();
+  state.siteId = pin.dataset.site;
+  render();
+  document.querySelector("g.pin.sel")?.focus();
 });
 document.addEventListener("input", (ev) => {
   if (ev.target.id === "month") { state.month = Number(ev.target.value); render(); document.getElementById("month")?.focus(); }

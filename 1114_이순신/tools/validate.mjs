@@ -20,6 +20,7 @@ export const FILES = {
   "coverage.json": "Coverage",
   "reading_issues.json": "ReadingIssue",
   "records.json": "Record",
+  "sites.json": "Site",
 };
 
 const typeOk = (v, t) =>
@@ -246,6 +247,15 @@ export function validateDir(dir) {
     }
     // 판독 쟁점이 하나의 읽기만 남으면 쟁점이 아니다. unresolved 인데 observed 하나뿐이면 오류.
     if (ri.status === "unresolved" && (ri.readings ?? []).filter((r) => r.status === "claim").length < 1) errors.push(`${ri.id}: unresolved 쟁점에는 비교할 주장(claim)이 하나 이상 있어야 함`);
+  }
+  // 유적지: 출처 필수, 관련 사건 존재, 좌표는 둘 다 있거나 둘 다 없고 한반도 범위 안.
+  for (const s of data["sites.json"]) {
+    if (!(s.source_ids ?? []).length) errors.push(`${s.id}: 유적지에는 source_ids 가 필요함`);
+    (s.source_ids ?? []).forEach((x) => ref("sources.json", x, s.id));
+    (s.relates_to ?? []).forEach((x) => ref("events.json", x, s.id));
+    if ((s.lat === null) !== (s.lon === null)) errors.push(`${s.id}: lat 와 lon 은 함께 있거나 함께 없어야 함`);
+    if (typeof s.lat === "number" && typeof s.lon === "number" && !(s.lat >= 33 && s.lat <= 43 && s.lon >= 124 && s.lon <= 132))
+      errors.push(`${s.id}: 좌표가 한반도 범위 밖 (${s.lat}, ${s.lon})`);
   }
   for (const ed of data["editions.json"]) (ed.derived_from ?? []).forEach((p) => ref("editions.json", p, ed.id));
   if (data["editions.json"].filter((e) => e.is_base).length !== 1) errors.push("editions.json: is_base=true 는 정확히 1개여야 함");

@@ -416,5 +416,16 @@
     "citation": null,
     "url": "https://www.ajunews.com/view/20160427090756685",
     "note": "\"1643년에는 충무(忠武)라는 시호가 내려져\"라고 적는다. 시호 요청자·절차는 없다. 증직을 1598년 우의정, 1604년 덕흥부원군·우의정 가증, 1793년 영의정으로 적어 정조실록 17.7.21 전교(좌의정·덕풍부원군)와 어긋난다. WebFetch 요약으로 확인."
+  },
+  {
+    "id": "src-khs-openapi",
+    "title": "국가유산청 국가유산 검색 Open API (유적 이름·주소·좌표·설명)",
+    "layer": "reference_secondary",
+    "origin": "kr",
+    "reliability": "unrated",
+    "status": "confirmed",
+    "citation": null,
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiList.do",
+    "note": "좌표는 지정 항목의 대표 지점이며 실측하지 않았다. 설명문의 역사 서술은 사료 대조 전이라 유적 항목은 모두 unverified로 둔다. 설명문은 옮겨 싣지 않고 요약만 적는다. 이용 조건(공공누리 유형)은 확인하지 않았다."
   }
 ]

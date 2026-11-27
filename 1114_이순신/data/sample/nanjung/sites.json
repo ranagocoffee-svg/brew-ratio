@@ -1,0 +1,770 @@
+[
+  {
+    "id": "site-asan-hyeonchungsa",
+    "name_ko": "아산 이충무공 유허",
+    "type": "life",
+    "eras": [
+      "life",
+      "after"
+    ],
+    "region_ko": "충청남도",
+    "address": "충남 아산시 염치읍 48",
+    "lat": 36.808422,
+    "lon": 127.03291,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0001550000000",
+      "ctcd": "34"
+    },
+    "summary_ko": "무과 급제 전까지 살던 곳으로 지금의 현충사다. 1706년 사당을 세웠고 1707년 숙종이 '현충' 사액을 내렸다고 한다. 옛집·활터가 있다.",
+    "relates_to": [
+      "ev-1704-asan-shrine-petition",
+      "ev-1707-hyeonchung-plaque"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0001550000000&ccbaCtcd=34",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-asan-tomb",
+    "name_ko": "아산 이충무공묘",
+    "type": "grave",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "충청남도",
+    "address": "충남 아산시 음봉면 삼거리 산2-1번지",
+    "lat": 36.8572801719053,
+    "lon": 127.011856675048,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0001120000000",
+      "ctcd": "34"
+    },
+    "summary_ko": "이순신의 묘. 처음 아산 금성산에 장사했다가 1614년 지금 자리로 옮겼다고 한다.",
+    "relates_to": [
+      "ev-1598-funeral-ritual-order",
+      "ev-1658-grave-marker-ordered",
+      "ev-1793-posthumous-yeonguijeong"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0001120000000&ccbaCtcd=34",
+    "certainty": "unverified",
+    "note": "'16년 후인 광해 6년(1614)'은 설명문의 서술이며 이 프로젝트에서 사료 대조를 하지 않았다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-asan-stele-1951",
+    "name_ko": "이충무공사적비",
+    "type": "monument",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "충청남도",
+    "address": "충남 아산시 온양2동 69-10",
+    "lat": 36.7809943262217,
+    "lon": 127.004389480289,
+    "heritage": {
+      "category": "문화유산자료",
+      "kdcd": "31",
+      "asno": "0002300000000",
+      "ctcd": "34"
+    },
+    "summary_ko": "1951년 기념사업 추진위원회가 성금을 모아 세운 사적비.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=31&ccbaAsno=0002300000000&ccbaCtcd=34",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-jeongeup-yuaesa",
+    "name_ko": "유애사",
+    "type": "shrine",
+    "eras": [
+      "life",
+      "after"
+    ],
+    "region_ko": "전북특별자치도",
+    "address": "전북 정읍시 과교동 344-1번지",
+    "lat": 35.5349443534756,
+    "lon": 126.826378150766,
+    "heritage": {
+      "category": "시도기념물",
+      "kdcd": "23",
+      "asno": "0000180000000",
+      "ctcd": "35"
+    },
+    "summary_ko": "1589년 정읍현감으로 부임한 이순신을 기려 지방 유림이 세웠다는 사당. 1868년 훼철 뒤 비각과 비석이 남았다.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=23&ccbaAsno=0000180000000&ccbaCtcd=35",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-goheung-balpo",
+    "name_ko": "고흥발포만호성",
+    "type": "base",
+    "eras": [
+      "life"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 고흥군 도화면 발포리 638번지",
+    "lat": 34.4847675161844,
+    "lon": 127.336566732886,
+    "heritage": {
+      "category": "시도기념물",
+      "kdcd": "23",
+      "asno": "0000270000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "1580년 이순신이 만호로 부임해 근무했다는 수군 진성.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=23&ccbaAsno=0000270000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-geoje-okpo",
+    "name_ko": "거제 옥포진성지",
+    "type": "battle",
+    "eras": [
+      "war"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 거제시 옥포동",
+    "lat": 34.8904688118654,
+    "lon": 128.694273974425,
+    "heritage": {
+      "category": "시도기념물",
+      "kdcd": "23",
+      "asno": "0001040000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "옥포 수군진의 성터. 첫 승전인 옥포해전의 지역이다.",
+    "relates_to": [
+      "ev-1592-okpo"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=23&ccbaAsno=0001040000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": "설명문은 진성의 연혁만 다루고 옥포해전을 언급하지 않는다. 해전 연결은 지명에 따른 것이다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-tongyeong-dangpo",
+    "name_ko": "통영 당포성",
+    "type": "battle",
+    "eras": [
+      "war"
+    ],
+    "region_ko": "경상남도",
+    "address": "경상남도 통영시 산양읍 삼덕리 244 외",
+    "lat": 34.7941321074936,
+    "lon": 128.385475875766,
+    "heritage": {
+      "category": "시도기념물",
+      "kdcd": "23",
+      "asno": "0000630000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "1592년 일본군이 점령한 성을 이순신이 되찾았다는 당포승첩의 장소.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=23&ccbaAsno=0000630000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": "성 자체는 고려 말 축성 전승이 있다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-tongyeong-hansando",
+    "name_ko": "통영 한산도 이충무공 유적",
+    "type": "battle",
+    "eras": [
+      "war"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 통영시 한산면 한산일주로 70 (두억리)",
+    "lat": 34.793894,
+    "lon": 128.472033,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0001130000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "한산대첩을 기념하는 유적(제승당 일대).",
+    "relates_to": [
+      "ev-1592-hansando"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0001130000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-jinju-jinbaemi",
+    "name_ko": "진주 이충무공 진배미유적지",
+    "type": "life",
+    "eras": [
+      "war"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 진주시 수곡면 원계리",
+    "lat": 35.2133264626509,
+    "lon": 127.894524709009,
+    "heritage": {
+      "category": "시도기념물",
+      "kdcd": "23",
+      "asno": "0000160000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "이순신이 군사를 훈련했다고 전하는 곳. 1975년 유적비를 세웠다.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=23&ccbaAsno=0000160000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": "설명문이 '1592년'이라 하면서 '두 번째 통제사 임명 후'(1597년)라고도 적어 서로 맞지 않는다. 시점은 확정하지 않는다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-haenam-usuyeong",
+    "name_ko": "해남 전라우수영",
+    "type": "base",
+    "eras": [
+      "war"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 해남군 남문길 25-2 (문내면)",
+    "lat": 34.5911468592032,
+    "lon": 126.315234121637,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0005350000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "전라우수영 터. 앞바다가 명량해협이며 명량해전의 배후 기지였다고 한다.",
+    "relates_to": [
+      "ev-1597-myeongnyang"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0005350000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-haenam-myeongnyang-stele",
+    "name_ko": "해남 명량대첩비",
+    "type": "monument",
+    "eras": [
+      "war",
+      "after"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 해남군 문내면 동외리 955-6",
+    "lat": 34.592505,
+    "lon": 126.310456,
+    "heritage": {
+      "category": "보물",
+      "kdcd": "12",
+      "asno": "0005030000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "명량해전 승리를 기려 세운 비. 일제강점기에 옮겨졌다가 2011년 원래 자리로 돌아왔다.",
+    "relates_to": [
+      "ev-1597-myeongnyang"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=12&ccbaAsno=0005030000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": "비문의 일본 함선 수는 다른 기록과 다를 수 있다(claims.json 참조).",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-mokpo-gohado",
+    "name_ko": "고하도이충무공유적",
+    "type": "base",
+    "eras": [
+      "war"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 목포시 달동 산230번지",
+    "lat": 34.7662290206615,
+    "lon": 126.372088954161,
+    "heritage": {
+      "category": "시도기념물",
+      "kdcd": "23",
+      "asno": "0000100000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "1597년 10월부터 이듬해 봄까지 머물며 군량과 물자를 모았다는 곳.",
+    "relates_to": [
+      "ev-1598-gogeumdo-move"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=23&ccbaAsno=0000100000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": "설명문은 '다음해 3월까지'라 적는다. 일기 기준 고금도 이동은 음력 2/17(양력 3/23)이며 설명문의 역법 기준은 불분명하다. 같은 자리에 고하도 이충무공 기념비(시도유형문화유산)가 있다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-wando-myodangdo",
+    "name_ko": "완도 묘당도 이충무공 유적",
+    "type": "battle",
+    "eras": [
+      "war",
+      "after"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 완도군 고금면 세동84번길 86-31 (덕동리)",
+    "lat": 34.4005952569169,
+    "lon": 126.860044278791,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0001140000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "1598년 조선 수군과 명 진린의 군사가 진을 친 고금도의 유적.",
+    "relates_to": [
+      "ev-1598-gogeumdo-move",
+      "ev-1710-gogeumdo-shrine-rites"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0001140000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-suncheon-waeseong",
+    "name_ko": "순천왜성",
+    "type": "battle",
+    "eras": [
+      "war"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 순천시 해룡면 신성리 산1번지 외",
+    "lat": 34.9082282151696,
+    "lon": 127.578132704467,
+    "heritage": {
+      "category": "시도기념물",
+      "kdcd": "23",
+      "asno": "0001710000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "고니시 유키나가가 1597년 쌓은 왜성(왜교·예교). 1598년 조·명 연합군이 공격했다.",
+    "relates_to": [
+      "ev-1598-suncheon-siege",
+      "ev-1598-yegyo-naval-oct2"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=23&ccbaAsno=0001710000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": "일본군이 쌓은 성이며 이순신을 기리는 시설이 아니다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-suncheon-chungmusa",
+    "name_ko": "충무사",
+    "type": "shrine",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 순천시 해룡면 신성리 산28-1번지",
+    "lat": 34.915851373058,
+    "lon": 127.577882491045,
+    "heritage": {
+      "category": "문화유산자료",
+      "kdcd": "31",
+      "asno": "0000480000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "이순신과 정운·송희립을 모신 사당. 1690년 주민이 세웠다고 한다.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=31&ccbaAsno=0000480000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-sacheon-seonjinri",
+    "name_ko": "사천선진리성",
+    "type": "battle",
+    "eras": [
+      "war"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 사천시 용현면 선진리 770번지 외",
+    "lat": 35.0442526296463,
+    "lon": 128.041915607509,
+    "heritage": {
+      "category": "문화유산자료",
+      "kdcd": "31",
+      "asno": "0002740000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "일본군이 쌓은 성. 1598년 사천 전투의 지역이다.",
+    "relates_to": [
+      "ev-1592-sacheon-naval"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=31&ccbaAsno=0002740000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": "설명문은 '이순신 장군에 의해 격파 당하기도 하였다'고만 적어 시점이 없다. 1592년 사천해전의 바다와 이 성은 같은 지점이라고 확인하지 않았다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-namhae-gwaneumpo",
+    "name_ko": "남해 관음포 이충무공 유적",
+    "type": "battle",
+    "eras": [
+      "war",
+      "after"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 남해군 고현면 차면리 산125번지",
+    "lat": 34.9115631335653,
+    "lon": 127.855196067986,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0002320000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "노량해전에서 이순신이 순국한 바다 앞의 유적(이락사). 1832년 제단과 비를 세웠다.",
+    "relates_to": [
+      "ev-1598-noryang"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0002320000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-namhae-chungnyeolsa",
+    "name_ko": "남해 충렬사",
+    "type": "shrine",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "경상남도",
+    "address": "경상남도 남해군 노량로183번길 27(설천면, 남해충렬사)",
+    "lat": 34.941847532299,
+    "lon": 127.876168272561,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0002330000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "순국 뒤 시신을 잠시 모셨던 곳의 사당. 1632년 처음 세우고 1663년 통영 충렬사와 함께 사액을 받았다고 한다.",
+    "relates_to": [
+      "ev-1659-namhae-monument",
+      "ev-1662-noryang-shrine-plaque"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0002330000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": "설명문은 '1658년 새집, 1663년 사액'이라 한다. 실록 항목(1662 묘액 요청, 1659 비)과 시점을 따로 적었다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-tongyeong-chungnyeolsa",
+    "name_ko": "통영 충렬사",
+    "type": "shrine",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 통영시 여황로 251 (명정동)",
+    "lat": 34.8467719683215,
+    "lon": 128.417411684187,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0002360000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "1606년 왕명으로 통제사 이운룡이 세우고 1663년 사액을 받은 사당.",
+    "relates_to": [
+      "ev-1795-sacrifice-text-written"
+    ],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0002360000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": "설명문은 창건자를 '이운용'으로 적는다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-tongyeong-changnyangmyo",
+    "name_ko": "통영 착량묘",
+    "type": "shrine",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 통영시 착량길 27 (당동)",
+    "lat": 34.8358161239153,
+    "lon": 128.410371103873,
+    "heritage": {
+      "category": "시도기념물",
+      "kdcd": "23",
+      "asno": "0000130000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "지역 사람들이 초가를 지어 모신 데서 시작해 1877년 기와집으로 고친 사당.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=23&ccbaAsno=0000130000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-tongyeong-tongjeyeong",
+    "name_ko": "통영 삼도수군통제영",
+    "type": "base",
+    "eras": [
+      "war",
+      "after"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 통영시 세병로 27, 외 (문화동)",
+    "lat": 34.847255,
+    "lon": 128.423309,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0004020000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "삼도수군통제영 터. 최초의 통제영은 1593년 한산도의 이순신 진영이고, 지금 자리는 1603년부터 조성했다.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0004020000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": "지금 유적은 이순신 사후에 지은 통제영이다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-tongyeong-sebyeonggwan",
+    "name_ko": "통영 세병관",
+    "type": "base",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "경상남도",
+    "address": "경남 통영시 세병로 27 (문화동)",
+    "lat": 34.8477499513518,
+    "lon": 128.423094998737,
+    "heritage": {
+      "category": "국보",
+      "kdcd": "11",
+      "asno": "0003050000000",
+      "ctcd": "38"
+    },
+    "summary_ko": "1605년에 지은 통제영의 중심 건물.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=11&ccbaAsno=0003050000000&ccbaCtcd=38",
+    "certainty": "unverified",
+    "note": "이순신 사후 건물이다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-yeosu-jinnamgwan",
+    "name_ko": "여수 진남관",
+    "type": "base",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 여수시 동문로 11 (군자동)",
+    "lat": 34.7420011232044,
+    "lon": 127.73659430919,
+    "heritage": {
+      "category": "국보",
+      "kdcd": "11",
+      "asno": "0003040000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "전라좌수영 자리에 1599년 세운 객사. 1718년 다시 지었다.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=11&ccbaAsno=0003040000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": "이순신 사후 건물이며 좌수영 자리와의 관련이다.",
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-yeosu-chungminsa",
+    "name_ko": "여수 충민사",
+    "type": "shrine",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 여수시 덕충동 1808번지 외",
+    "lat": 34.758541,
+    "lon": 127.734783,
+    "heritage": {
+      "category": "사적",
+      "kdcd": "13",
+      "asno": "0003810000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "이순신·이억기·안홍국을 모신 사당.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=13&ccbaAsno=0003810000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-yeosu-tarubi",
+    "name_ko": "여수 타루비",
+    "type": "monument",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 여수시 고소3길 13 (고소동)",
+    "lat": 34.7400240352325,
+    "lon": 127.738926979564,
+    "heritage": {
+      "category": "보물",
+      "kdcd": "12",
+      "asno": "0012880000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "이순신의 덕을 기려 1603년 세운 비.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=12&ccbaAsno=0012880000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-yeosu-daecheopbi",
+    "name_ko": "여수 통제이공 수군대첩비",
+    "type": "monument",
+    "eras": [
+      "after"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 여수시 고소3길 13 (고소동)",
+    "lat": 34.7400339935271,
+    "lon": 127.738956630843,
+    "heritage": {
+      "category": "보물",
+      "kdcd": "12",
+      "asno": "0005710000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "1615년 세운 수군대첩비. 글은 이항복이 지었다.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=12&ccbaAsno=0005710000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": null,
+    "checked": "2026-11-27"
+  },
+  {
+    "id": "site-yeosu-ochungsa",
+    "name_ko": "여수 오충사와 이순신 자당 기거지",
+    "type": "life",
+    "eras": [
+      "war",
+      "after"
+    ],
+    "region_ko": "전남광주통합특별시",
+    "address": "전남광주통합특별시 여수시",
+    "lat": null,
+    "lon": null,
+    "heritage": {
+      "category": "문화유산자료",
+      "kdcd": "31",
+      "asno": "0002950000000",
+      "ctcd": "36"
+    },
+    "summary_ko": "이순신의 어머니와 가솔이 피난해 지냈다는 곳과, 이순신 등 다섯 사람을 모신 오충사.",
+    "relates_to": [],
+    "source_ids": [
+      "src-khs-openapi"
+    ],
+    "url": "https://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=31&ccbaAsno=0002950000000&ccbaCtcd=36",
+    "certainty": "unverified",
+    "note": "국가유산청 자료에 좌표가 없어 지도에는 표시하지 않는다.",
+    "checked": "2026-11-27"
+  }
+]

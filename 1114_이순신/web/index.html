@@ -58,6 +58,18 @@ section.card { background: var(--panel); border: 1px solid var(--line); border-r
 /* slider */
 .slider { display: flex; align-items: center; gap: 12px; margin: 6px 0 12px; }
 .slider input { flex: 1; accent-color: var(--navy); }
+/* 유적지 지도 */
+.sitemap { display: block; width: 100%; height: auto; max-height: 560px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; margin-top: 4px; }
+.sitemap .graticule line { stroke: var(--line); stroke-width: 1; }
+.sitemap .graticule text, .sitemap .scalebar text, .sitemap .north { fill: var(--muted); font-size: 11px; }
+.sitemap .coast { fill: none; stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
+.sitemap .scalebar line { stroke: var(--ink); stroke-width: 3; }
+.pin { cursor: pointer; --pin: #243b63; }
+.pin.t-battle { --pin: #b5453a; } .pin.t-base { --pin: #1f7a99; } .pin.t-shrine { --pin: #6b4fa0; } .pin.t-grave { --pin: #55606e; } .pin.t-monument { --pin: #8a6d1f; } .pin.t-life { --pin: #1f7a4d; }
+.pin circle { fill: var(--pin); stroke: #fff; stroke-width: 2; }
+.pin.sel circle { stroke: var(--gold); stroke-width: 4; }
+.pin text { fill: #fff; font-size: 11px; font-weight: 600; text-anchor: middle; }
+tr.sel td { background: var(--neutral-bg); }
 /* detail */
 dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
 dt { color: var(--muted); } dd { margin: 0; }
@@ -88,6 +100,7 @@ footer { color: var(--muted); font-size: 12px; padding: 8px 0 24px; }
   <nav role="tablist">
     <button role="tab" data-tab="timeline" aria-selected="true">연표 · Cross-Time</button>
     <button role="tab" data-tab="afterlife" aria-selected="false">사후 기록</button>
+    <button role="tab" data-tab="sites" aria-selected="false">유적지 지도</button>
     <button role="tab" data-tab="world" aria-selected="false">세계 연표</button>
     <button role="tab" data-tab="sources" aria-selected="false">사료 층위</button>
     <button role="tab" data-tab="editions" aria-selected="false">판본 · 일기</button>
